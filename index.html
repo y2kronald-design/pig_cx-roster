@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Pui's CX Roster</title>
-  <meta name="robots" content="noindex, nofollow, noarchive">
-  <link rel="icon" type="image/jpeg" href="icon.jpg" />
-<link rel="apple-touch-icon" href="icon.jpg" />
   <style>
     :root {
       /* Cathay Pacific App 2026 視覺色系 */
@@ -620,6 +617,29 @@
       line-height: 1.1;
     }
 
+    /* 同日來回兩程航班堆疊顯示 */
+    .multi-leg-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .multi-leg-line {
+      font-size: calc(var(--cal-badge-size) * 0.88);
+      font-weight: 600;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .multi-leg-divider {
+      width: 72%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
     /* 彈窗設計（CX App 潔淨白卡風格） */
     .modal-backdrop {
       position: fixed;
@@ -931,6 +951,10 @@
       background: var(--cx-gold-bg);
     }
 
+    .excel-table tr.multi-leg-row {
+      background: var(--cx-jade-soft);
+    }
+
     .modal-btn-row {
       display: flex;
       gap: 8px;
@@ -974,14 +998,14 @@
       </div>
     </div>
     <div class="top-icon-actions">
-      <button class="cx-circle-btn" onclick="toggleTheme()" id="themeBtn">Night</button>
-      <button class="cx-circle-btn" onclick="openImportModal()" id="importTopBtn">Import</button>
+      <button type="button" class="cx-circle-btn" onclick="toggleTheme()" id="themeBtn">Night</button>
+      <button type="button" class="cx-circle-btn" onclick="openImportModal()" id="importTopBtn">Import</button>
     </div>
   </div>
 
   <div class="cx-segment-wrap">
-    <button class="cx-segment-btn active" id="btnCrewMode" onclick="setViewMode('crew')">Crew View</button>
-    <button class="cx-segment-btn" id="btnFamilyMode" onclick="setViewMode('family')">Family View</button>
+    <button type="button" class="cx-segment-btn active" id="btnCrewMode" onclick="setViewMode('crew')">Crew View</button>
+    <button type="button" class="cx-segment-btn" id="btnFamilyMode" onclick="setViewMode('family')">Family View</button>
   </div>
 </div>
 
@@ -1002,7 +1026,7 @@
       <span id="heroRightMeta">--</span>
     </div>
     <div class="card-footer-links">
-      <button class="card-ghost-btn" onclick="refreshLiveProgress()" id="refreshBtn">Refresh Progress</button>
+      <button type="button" class="card-ghost-btn" onclick="refreshLiveProgress()" id="refreshBtn">Refresh Progress</button>
       <a class="card-ghost-btn" id="heroRadarLink" href="https://www.flightradar24.com" target="_blank">Flightradar24 ↗</a>
     </div>
   </div>
@@ -1025,22 +1049,22 @@
 
   <!-- 精簡雙按鈕：匯出圖片 / 匯出日曆 -->
   <div class="cx-dual-actions">
-    <button class="cx-action-pill primary" onclick="exportFamilyImage()" id="btnExportImg">匯出圖片</button>
-    <button class="cx-action-pill" onclick="exportICS(false)" id="btnExportIcs">匯出日曆</button>
+    <button type="button" class="cx-action-pill primary" onclick="exportFamilyImage()" id="btnExportImg">匯出圖片</button>
+    <button type="button" class="cx-action-pill" onclick="exportICS(false)" id="btnExportIcs">匯出日曆</button>
   </div>
 
   <!-- 月曆卡片（含上月 / 下月切換） -->
   <div class="calendar-wrapper" id="captureArea">
     <div class="roster-header-bar">
       <div class="month-nav-group">
-        <button class="month-nav-btn" id="prevMonthBtn" onclick="switchMonth(-1)">‹ 上月</button>
+        <button type="button" class="month-nav-btn" id="prevMonthBtn" onclick="switchMonth(-1)">‹ 上月</button>
         <div class="roster-month-title" id="listTitle">Dec 2026</div>
-        <button class="month-nav-btn" id="nextMonthBtn" onclick="switchMonth(1)">下月 ›</button>
+        <button type="button" class="month-nav-btn" id="nextMonthBtn" onclick="switchMonth(1)">下月 ›</button>
       </div>
       <div class="font-ctrl-group" title="Adjust Calendar Font Size">
-        <button class="font-ctrl-btn" onclick="changeCalFontSize(-1)">A-</button>
+        <button type="button" class="font-ctrl-btn" onclick="changeCalFontSize(-1)">A-</button>
         <span class="font-size-tag" id="calFontSizeLabel">M</span>
-        <button class="font-ctrl-btn" onclick="changeCalFontSize(1)">A+</button>
+        <button type="button" class="font-ctrl-btn" onclick="changeCalFontSize(1)">A+</button>
       </div>
     </div>
 
@@ -1055,7 +1079,7 @@
   <div class="modal-sheet">
     <div class="modal-header">
       <h3 style="font-size:16px; font-weight:600;" id="detailModalTitle">Duty Details</h3>
-      <button class="cx-circle-btn" onclick="closeDayModal()" id="closeDetailBtn">Close</button>
+      <button type="button" class="cx-circle-btn" onclick="closeDayModal()" id="closeDetailBtn">Close</button>
     </div>
     <div id="detailModalBody"></div>
   </div>
@@ -1066,13 +1090,13 @@
   <div class="modal-sheet">
     <div class="modal-header">
       <h3 style="font-size:16px; font-weight:600;" id="importModalTitle">Import CX Roster</h3>
-      <button class="cx-circle-btn" onclick="closeImportModal()" id="closeImportBtn">Close</button>
+      <button type="button" class="cx-circle-btn" onclick="closeImportModal()" id="closeImportBtn">Close</button>
     </div>
 
     <div class="file-drop">
       <div style="font-size:13px; font-weight:600; color:var(--cx-jade);" id="fileDropTitle">Select PDF / JPG / PNG / CSV</div>
       <div style="font-size:11px; color:var(--text-secondary); margin-top:3px;" id="fileDropSub">Tap here to choose from Photos or Files</div>
-      <input type="file" id="fileInput" onchange="handleFileUpload(event)" />
+      <input type="file" id="fileInput" accept="image/*,.pdf,.csv,.txt" onchange="handleFileUpload(event)" />
     </div>
 
     <div style="font-size:12px; font-weight:600; margin-bottom:6px;" id="pasteLabel">Roster text (editable before update):</div>
@@ -1082,10 +1106,10 @@
     <div class="excel-preview-wrap" id="excelPreviewWrap"></div>
 
     <div class="modal-btn-row">
-      <button class="cx-action-pill" style="flex:1;" onclick="loadSampleData()" id="demoBtn">Demo Sample</button>
-      <button class="cx-action-pill primary" style="flex:2;" onclick="parseAndRenderText()" id="applyBtn">Parse & Update</button>
+      <button type="button" class="cx-action-pill" style="flex:1;" onclick="loadSampleData()" id="demoBtn">Demo Sample</button>
+      <button type="button" class="cx-action-pill primary" style="flex:2;" onclick="parseAndRenderText()" id="applyBtn">Parse & Update</button>
     </div>
-    <button class="cx-action-pill" style="width:100%; font-size:12px; color:var(--text-secondary);" onclick="exportICS(true)" id="btnClearIcs">下載日曆清除檔 (Clear Calendar .ics)</button>
+    <button type="button" class="cx-action-pill" style="width:100%; font-size:12px; color:var(--text-secondary);" onclick="exportICS(true)" id="btnClearIcs">下載日曆清除檔 (Clear Calendar .ics)</button>
   </div>
 </div>
 
@@ -1112,6 +1136,7 @@
     "35G": "A350-900 (35G)",
     "35J": "A350-1000 (35J)",
     "77K": "B777-300ER (77K)",
+    "77J": "B777-300ER (77J)",
     "77A": "B777-300ER (77A)",
     "77P": "B777-300 (77P)",
     "33E": "A330-300 (33E)",
@@ -1133,6 +1158,7 @@
     SIM:  { category: "TRAINING", en: "Simulator",      zh: "模擬機",   descZh: "模擬飛行艙訓練或考核。", descEn: "Flight simulator session." },
     MED:  { category: "TRAINING", en: "Medical",        zh: "航空體檢", descZh: "年度機組人員體格檢查或疫苗注射。", descEn: "Aviation medical checkup." },
     G:    { category: "OFF",      en: "G Day (Off)",    zh: "G 假",     descZh: "受合約保障之法定休息日，身處香港基地。", descEn: "Guaranteed Day Off at HKG base." },
+    LP:   { category: "OFF",      en: "LP (Leave)",     zh: "LP 假",    descZh: "已獲批之假期（Leave）。", descEn: "Approved Leave period." },
     AL:   { category: "OFF",      en: "Annual Leave",   zh: "年假",     descZh: "已獲批之有薪年假。", descEn: "Approved Annual Leave." },
     SL:   { category: "OFF",      en: "Sick Leave",     zh: "病假",     descZh: "病假休息日。", descEn: "Sick Leave." },
     DO:   { category: "OFF",      en: "Day Off",        zh: "休息日",   descZh: "排班休息日，身處香港基地。", descEn: "Scheduled Day Off at HKG." },
@@ -1420,8 +1446,9 @@
 31-Dec-26 T G`;
 
   let currentRoster = [];
+  let calendarDays = [];
   let headerMonthInfo = { year: 2026, month: 11 };
-  let activeMonthKey = "2026-11";
+  let activeMonthKey = "2026-12";
   let savedMonthsStore = {};
   let viewMode = "crew";
   let liveClockTimer = null;
@@ -1432,7 +1459,7 @@
 
   function loadMonthsStore() {
     try {
-      const rawJson = safeStorage.get("pui_cx_months_v2");
+      const rawJson = safeStorage.get("pui_cx_months_v3");
       if (rawJson) {
         const obj = JSON.parse(rawJson);
         if (obj && typeof obj === "object") return obj;
@@ -1442,7 +1469,7 @@
   }
 
   function saveMonthsStore() {
-    safeStorage.set("pui_cx_months_v2", JSON.stringify(savedMonthsStore));
+    safeStorage.set("pui_cx_months_v3", JSON.stringify(savedMonthsStore));
   }
 
   function initApp() {
@@ -1454,7 +1481,7 @@
       applyCalFontSize();
 
       savedMonthsStore = loadMonthsStore();
-      const legacyRaw = safeStorage.get("pui_cx_roster_final");
+      const legacyRaw = safeStorage.get("pui_cx_roster_v4") || safeStorage.get("pui_cx_roster_final");
 
       if (Object.keys(savedMonthsStore).length === 0) {
         const seedText = legacyRaw || DEFAULT_ROSTER_TEXT;
@@ -1467,7 +1494,7 @@
       }
 
       const sortedKeys = Object.keys(savedMonthsStore).sort();
-      const lastActive = safeStorage.get("pui_cx_active_ym");
+      const lastActive = safeStorage.get("pui_cx_active_ym_v3");
       activeMonthKey = (lastActive && savedMonthsStore[lastActive]) ? lastActive : sortedKeys[sortedKeys.length - 1];
 
       const raw = savedMonthsStore[activeMonthKey] || DEFAULT_ROSTER_TEXT;
@@ -1475,10 +1502,12 @@
       const inputEl = document.getElementById("rawTextInput");
       if (inputEl) inputEl.value = raw;
       currentRoster = parsed;
+      buildCalendarDays();
       previewTableFromText();
       renderAll();
     } catch (err) {
       currentRoster = parseRosterText(DEFAULT_ROSTER_TEXT);
+      buildCalendarDays();
       renderAll();
     }
   }
@@ -1496,7 +1525,7 @@
     if (nextIdx < 0 || nextIdx >= keys.length) return;
 
     activeMonthKey = keys[nextIdx];
-    safeStorage.set("pui_cx_active_ym", activeMonthKey);
+    safeStorage.set("pui_cx_active_ym_v3", activeMonthKey);
     const raw = savedMonthsStore[activeMonthKey];
     currentRoster = parseRosterText(raw);
     const inputEl = document.getElementById("rawTextInput");
@@ -1574,9 +1603,9 @@
     setText("importModalTitle", isCrew ? "Import CX Roster" : "匯入國泰 (CX) 更表");
     setText("closeImportBtn", isCrew ? "Close" : "關閉");
     setText("fileDropTitle", isCrew ? "Select PDF / JPG / PNG / CSV" : "點擊選擇檔案 (PDF / JPG / PNG / CSV)");
-    setText("fileDropSub", isCrew ? "Tap here to choose from Photos or Files" : "從「照片圖庫」或「檔案」揀選");
+    setText("fileDropSub", isCrew ? "Supports same-day turnaround & multi-sector flights" : "支援同日來回兩程航班（自動分兩行顯示）");
     setText("pasteLabel", isCrew ? "Roster text (editable before update):" : "更表文字（可手動修改）：");
-    setText("tablePreviewLabel", isCrew ? "Table Grid Validation (Excel Style):" : "Excel 表格預覽（黃色為自動補齊）：");
+    setText("tablePreviewLabel", isCrew ? "Table Grid Validation (Excel Style):" : "Excel 表格預覽（淺綠代表同日第二程）：");
     setText("demoBtn", isCrew ? "Demo Sample" : "載入範本");
     setText("applyBtn", isCrew ? "Parse & Update" : "解析並更新月曆");
     setText("btnClearIcs", isCrew ? "Download Clear Calendar (.ics)" : "下載日曆清除檔 (Clear .ics)");
@@ -1620,7 +1649,7 @@
   }
 
   function convertToHKT(baseDateObj, timeStrWithOffset, airportCode) {
-    if (!timeStrWithOffset) return null;
+    if (!timeStrWithOffset || timeStrWithOffset === "--") return null;
     const match = timeStrWithOffset.match(/^(\d{2})(\d{2})L(?:\+(\d))?$/);
     if (!match) return null;
 
@@ -1656,14 +1685,79 @@
     };
   }
 
-  /* OCR 常見時間錯字自動糾正（例如 19451 -> 1945L） */
-  function normalizeOcrTimeLine(str) {
-    return str.replace(/\b(\d{4})[1Il\]\)](\+\d)?\b/g, "$1L$2");
+  /* 清洗及標準化 OCR / PDF 文字，排除頁尾日期範圍及表頭雜訊 */
+  function normalizeOCRText(raw) {
+    return raw
+      .replace(/[|¦｜\[\]{}]/g, " ")
+      .replace(/\s+\)\s+/g, " ")
+      .replace(/\b(\d{4})[1Il\]\)](\+\d)?\b/g, "$1L$2")
+      .replace(/\b[ao0][o0][s5][o0]L\b/gi, "0050L")
+      .replace(/(\d{4})L[-.](\d)/gi, "$1L+$2")
+      .replace(/\b336\b/g, "33E")
+      /* 移除頁尾有效日期範圍摘要（例如 01-Jan-27 to 31-Jan-27），防止產生重複空行 */
+      .replace(/.*?\b\d{2}-[A-Za-z]{3}-\d{2}\s+(?:to|-|–)\s+\d{2}-[A-Za-z]{3}-\d{2}.*/gi, "")
+      /* 確保每個日期獨立成行 */
+      .replace(/(\d{2})[\/\.\s-](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[\/\.\s-](\d{2})/gi, "\n$1-$2-$3 ")
+      /* 若日期與星期幾之間被斷行，自動接返埋一齊 */
+      .replace(/(\d{2}-[A-Za-z]{3}-\d{2})\s*\n+\s*([MTWFS])\b/gi, "$1 $2")
+      /* 只在已經出現時間或時數之後，才將同日第二程（例如 S 0407 TPE HKG）自動換行 */
+      .replace(/(\d{4}L?(?:\+\d)?|\d+:\d{2})\s+([MTWFS])\s+(\d{3,4})\s+([A-Z]{3})\s+([A-Z]{3})\b/g, "$1\n$2 $3 $4 $5")
+      .replace(/[ \t]+/g, " ");
+  }
+
+  /* 彈性解析單程航班（支援 2~4 個時間欄位及 OCR 漏讀 L 容錯） */
+  function parseFlightDetails(rest) {
+    const cleanedRest = rest.replace(/^(\d)\s+(\d{3})\b/, "$1$2");
+    const baseMatch = cleanedRest.match(/^(\d{3,4})\s+([A-Z]{3})\s+([A-Z]{3})\s+([^\s]+)\s+(.*)$/);
+    if (!baseMatch) return null;
+
+    const [, flightNo, origin, dest, rawAcType, tail] = baseMatch;
+    const rawTimeTokens = tail.match(/\b([01]\d|2[0-3])[0-5]\d(?:L(?:\+\d)?|0)?\b/g) || [];
+    const times = rawTimeTokens.map(t => {
+      if (/^\d{4}0$/.test(t)) return t.slice(0, 4) + "L";
+      if (/^\d{4}$/.test(t)) return t + "L";
+      return t;
+    });
+    const durations = tail.match(/\d+:\d{2}/g) || [];
+
+    if (times.length < 2) return null;
+
+    let dutyStart = "--", depTime = "--", arrTime = "--", dutyEnd = "--";
+    if (times.length >= 4) {
+      [dutyStart, depTime, arrTime, dutyEnd] = times;
+    } else if (times.length === 3) {
+      if (origin === "HKG") {
+        [dutyStart, depTime, arrTime] = times;
+      } else {
+        [depTime, arrTime, dutyEnd] = times;
+      }
+    } else if (times.length === 2) {
+      if (origin === "HKG") {
+        [dutyStart, depTime] = times;
+        arrTime = "--";
+      } else {
+        [depTime, arrTime] = times;
+      }
+    }
+
+    let dutyPeriod = "--";
+    let blockHours = "0:00";
+    if (durations.length >= 3) {
+      dutyPeriod = durations[0];
+      blockHours = tail.includes("(") ? durations[2] : durations[1];
+    } else if (durations.length === 2) {
+      [dutyPeriod, blockHours] = durations;
+    } else if (durations.length === 1) {
+      blockHours = durations[0];
+    }
+
+    return { flightNo, origin, dest, rawAcType, dutyStart, depTime, arrTime, dutyEnd, dutyPeriod, blockHours };
   }
 
   function parseRosterText(raw) {
-    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const parsedMap = new Map();
+    const cleanedRaw = normalizeOCRText(raw);
+    const lines = cleanedRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const rawEntries = [];
     const monthFreq = {};
 
     let detectedHeaderMonth = null;
@@ -1679,25 +1773,70 @@
       }
     }
 
+    let lastValidDateObj = null;
+
     for (const line of lines) {
-      if (line.includes("Roster of") || line.includes("Total Blocked")) continue;
+      /* 過濾直向表頭及報表摘要雜訊行 */
+      if (/Roster of|Total Blocked|Cathay Pacific|DUTY|SECTOR|BLOCK|HOURS|PERIOD|START TIME/i.test(line)) continue;
 
-      const dateMatch = line.match(/^(\d{2}-[A-Za-z]{3}-\d{2})\s+([MTWFS])(.*)$/i);
-      if (!dateMatch) continue;
+      const dateMatch = line.match(/^(\d{2}-[A-Za-z]{3}-\d{2})(?:\s+([MTWFS]))?(.*)$/i);
+      if (dateMatch) {
+        const dateStr = dateMatch[1];
+        const rest = (dateMatch[3] || "").trim();
+        const dateObj = parseDateStr(dateStr);
+        if (isNaN(dateObj.getTime())) continue;
 
-      const dateStr = dateMatch[1];
-      let rest = normalizeOcrTimeLine(dateMatch[3].trim().replace(/\s+\)\s+/g, " "));
-      const dateObj = parseDateStr(dateStr);
-      if (isNaN(dateObj.getTime())) continue;
+        lastValidDateObj = dateObj;
+        const ymKey = `${dateObj.getFullYear()}-${dateObj.getMonth()}`;
+        monthFreq[ymKey] = (monthFreq[ymKey] || 0) + 1;
 
-      const ymKey = `${dateObj.getFullYear()}-${dateObj.getMonth()}`;
-      monthFreq[ymKey] = (monthFreq[ymKey] || 0) + 1;
+        const isFlight = parseFlightDetails(rest) !== null;
+        const isDutyCode = /^(ASBY|HSBY|SBY|TRG|SEP|CRM|SIM|MED|AL|SL|DO|OFF|LP|G)\b/i.test(rest);
+        const isValidDuty = isFlight || isDutyCode;
+        const alreadyExists = rawEntries.some(e => e.dateObj.getTime() === dateObj.getTime());
 
-      const key = dateObj.getTime();
-      parsedMap.set(key, { dateStr: formatDateInputKey(dateObj), rest, dateObj, autoFilled: false });
+        /* 若該日已存在記錄，任何非有效執勤/假期的雜訊行（如頁尾日期）一律直接丟棄 */
+        if (alreadyExists && !isValidDuty) continue;
+
+        if (isValidDuty || dateMatch[2]) {
+          const existingEmptyIdx = rawEntries.findIndex(
+            e => e.dateObj.getTime() === dateObj.getTime() && e.rest === ""
+          );
+          if (existingEmptyIdx !== -1 && isValidDuty) {
+            rawEntries[existingEmptyIdx].rest = rest;
+          } else if (!alreadyExists || isFlight) {
+            rawEntries.push({
+              dateStr: formatDateInputKey(dateObj),
+              rest: isValidDuty ? rest : "",
+              dateObj,
+              autoFilled: false,
+              isContinuationLeg: alreadyExists && isFlight
+            });
+          }
+        }
+        continue;
+      }
+
+      /* 捕捉同日續航行（例如 S 0407 TPE HKG 33E...） */
+      const contMatch = line.match(/^([MTWFS])\s+(\d[\d\s]{2,4}\s+[A-Z]{3}\s+[A-Z]{3}\b.*)$/i);
+      if (contMatch && lastValidDateObj) {
+        const rest = contMatch[2].trim();
+        if (parseFlightDetails(rest) !== null) {
+          const alreadyHasFlightOnDate = rawEntries.some(
+            e => e.dateObj.getTime() === lastValidDateObj.getTime() && parseFlightDetails(e.rest) !== null
+          );
+          rawEntries.push({
+            dateStr: formatDateInputKey(lastValidDateObj),
+            rest,
+            dateObj: new Date(lastValidDateObj.getTime()),
+            autoFilled: false,
+            isContinuationLeg: alreadyHasFlightOnDate
+          });
+        }
+      }
     }
 
-    if (parsedMap.size === 0) return [];
+    if (rawEntries.length === 0) return [];
 
     if (detectedHeaderMonth) {
       headerMonthInfo = detectedHeaderMonth;
@@ -1709,38 +1848,39 @@
 
     const { year, month } = headerMonthInfo;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const existingTimestamps = new Set(rawEntries.map(e => e.dateObj.getTime()));
 
     for (let d = 1; d <= daysInMonth; d++) {
       const dObj = new Date(year, month, d);
-      const key = dObj.getTime();
-      if (!parsedMap.has(key)) {
-        parsedMap.set(key, {
+      if (!existingTimestamps.has(dObj.getTime())) {
+        rawEntries.push({
           dateStr: formatDateInputKey(dObj),
           rest: "",
           dateObj: dObj,
-          autoFilled: true
+          autoFilled: true,
+          isContinuationLeg: false
         });
       }
     }
 
-    const sortedEntries = Array.from(parsedMap.values()).sort((a, b) => a.dateObj - b.dateObj);
+    rawEntries.sort((a, b) => a.dateObj - b.dateObj);
 
     const records = [];
     let currentLocation = null;
     let currentTripId = 0;
 
-    for (const entry of sortedEntries) {
-      const { dateStr, rest, dateObj, autoFilled } = entry;
+    for (const entry of rawEntries) {
+      const { dateStr, rest, dateObj, autoFilled, isContinuationLeg } = entry;
       const weekdayIdx = dateObj.getDay();
       const isPrevMonth = (dateObj.getFullYear() !== year || dateObj.getMonth() !== month);
 
-      const flightMatch = rest.match(/^(\d{3,4})\s+([A-Z]{3})\s+([A-Z]{3})\s+([^\s]+)\s+(\d{4}L(?:\+\d)?)\s+(\d{4}L(?:\+\d)?)\s+(\d{4}L(?:\+\d)?)\s+(\d{4}L(?:\+\d)?)\s+(\d+:\d{2})\s+(\d+:\d{2})/);
-      const dutyCodeMatch = rest.match(/^(ASBY|HSBY|SBY|TRG|SEP|CRM|SIM|MED|AL|SL|DO|OFF|G)\b(?:\s+(\d{4}L)\s+(\d{4}L))?/i);
+      const flightParsed = parseFlightDetails(rest);
+      const dutyCodeMatch = rest.match(/^(ASBY|HSBY|SBY|TRG|SEP|CRM|SIM|MED|AL|SL|DO|OFF|LP|G)\b(?:\s+(\d{4}L)\s+(\d{4}L))?/i);
 
-      if (flightMatch) {
-        let [, flightNo, origin, dest, rawAcType, dutyStart, depTime, arrTime, dutyEnd, dutyPeriod, blockHours] = flightMatch;
+      if (flightParsed) {
+        let { flightNo, origin, dest, rawAcType, dutyStart, depTime, arrTime, dutyEnd, dutyPeriod, blockHours } = flightParsed;
         let acType = rawAcType.replace(/[^A-Z0-9]/gi, "").toUpperCase();
-        if (acType === "33") acType = "33J";
+        if (acType === "33" || acType === "336") acType = "33E";
         if (acType === "35") acType = "35J";
         if (acType === "77") acType = "77K";
 
@@ -1757,6 +1897,7 @@
           tripId: currentTripId,
           isPrevMonth,
           autoFilled,
+          isContinuationLeg,
           dateStr,
           dateObj,
           weekdayZh: WEEKDAYS_ZH[weekdayIdx],
@@ -1790,6 +1931,7 @@
           tripId: null,
           isPrevMonth,
           autoFilled,
+          isContinuationLeg: false,
           code,
           dutyMeta: meta,
           startTime,
@@ -1808,6 +1950,7 @@
           tripId: isLayover ? currentTripId : null,
           isPrevMonth,
           autoFilled,
+          isContinuationLeg: false,
           dateStr,
           dateObj,
           weekdayZh: WEEKDAYS_ZH[weekdayIdx],
@@ -1840,6 +1983,26 @@
     return records;
   }
 
+  /* 按日期分組（同一日若有多程航班如來回 TPE，自動合併喺同一日曆格內雙行顯示） */
+  function buildCalendarDays() {
+    const dayMap = new Map();
+    currentRoster.forEach(item => {
+      const ts = item.dateObj.getTime();
+      if (!dayMap.has(ts)) {
+        dayMap.set(ts, {
+          dateStr: item.dateStr,
+          dateObj: item.dateObj,
+          weekdayZh: item.weekdayZh,
+          weekdayEn: item.weekdayEn,
+          isPrevMonth: item.isPrevMonth,
+          items: []
+        });
+      }
+      dayMap.get(ts).items.push(item);
+    });
+    calendarDays = Array.from(dayMap.values()).sort((a, b) => a.dateObj - b.dateObj);
+  }
+
   function previewTableFromText() {
     const inputEl = document.getElementById("rawTextInput");
     const wrap = document.getElementById("excelPreviewWrap");
@@ -1855,7 +2018,7 @@
       <thead><tr><th>DATE</th><th>DUTY</th><th>SECTOR</th><th>AC</th><th>DEP</th><th>ARR</th></tr></thead><tbody>`;
 
     previewData.forEach(r => {
-      const rowCls = r.autoFilled ? `class="auto-filled"` : "";
+      const rowCls = r.isContinuationLeg ? `class="multi-leg-row"` : (r.autoFilled ? `class="auto-filled"` : "");
       if (r.type === "FLIGHT") {
         html += `<tr ${rowCls}><td>${r.dateStr}</td><td>${r.flightNo}</td><td>${r.origin}-${r.dest}</td><td>${r.acType}</td><td>${r.depTime}</td><td>${r.arrTime}</td></tr>`;
       } else if (r.type === "TRANSIT") {
@@ -1876,6 +2039,7 @@
   }
 
   function renderAll() {
+    buildCalendarDays();
     updateStaticLabels();
     updateMonthNavButtons();
     renderStats();
@@ -1888,17 +2052,21 @@
     let workDays = 0;
     let offDays = 0;
 
-    currentRoster.forEach(item => {
-      if (item.isPrevMonth) return;
-      if (item.type === "FLIGHT") {
-        workDays++;
-        const [h, m] = item.blockHours.split(":").map(Number);
-        totalMins += h * 60 + m;
-      } else if (["LAYOVER", "TRANSIT", "STANDBY", "TRAINING"].includes(item.type)) {
+    calendarDays.forEach(day => {
+      if (day.isPrevMonth) return;
+      const isWorkingDay = day.items.some(i => ["FLIGHT", "LAYOVER", "TRANSIT", "STANDBY", "TRAINING"].includes(i.type));
+      if (isWorkingDay) {
         workDays++;
       } else {
         offDays++;
       }
+
+      day.items.forEach(item => {
+        if (item.type === "FLIGHT" && item.blockHours) {
+          const [h, m] = item.blockHours.split(":").map(Number);
+          totalMins += (h || 0) * 60 + (m || 0);
+        }
+      });
     });
 
     const totalH = Math.floor(totalMins / 60);
@@ -1956,7 +2124,7 @@
 
       setText("heroStatusTag", isCrew ? "UPCOMING • 0%" : "尚未起飛 • 0%");
       setText("heroCountdown", isCrew
-        ? `DEP in ${countdownEn} • Report ${targetFlight.dutyStart}`
+        ? `DEP in ${countdownEn} • Report ${targetFlight.dutyStart !== "--" ? targetFlight.dutyStart : targetFlight.depTime}`
         : `距離香港時間起飛仲有 ${countdownZh}`);
       if (barEl) barEl.style.width = "0%";
     } else {
@@ -1979,7 +2147,7 @@
     const grid = document.getElementById("calendarGrid");
     if (!grid) return;
     grid.innerHTML = "";
-    if (currentRoster.length === 0) return;
+    if (calendarDays.length === 0) return;
 
     const isCrew = viewMode === "crew";
     const { year, month } = headerMonthInfo;
@@ -1994,23 +2162,44 @@
     const todayM = now.getMonth();
     const todayD = now.getDate();
 
-    const firstItemWeekday = currentRoster[0].dateObj.getDay();
+    const firstItemWeekday = calendarDays[0].dateObj.getDay();
     for (let i = 0; i < firstItemWeekday; i++) {
       const emptyCell = document.createElement("div");
       emptyCell.className = "cal-cell empty";
       grid.appendChild(emptyCell);
     }
 
-    currentRoster.forEach((item, idx) => {
+    calendarDays.forEach((dayGroup, dayIdx) => {
       const cell = document.createElement("div");
-      const dObj = item.dateObj;
+      const dObj = dayGroup.dateObj;
       const dayNum = dObj.getDate();
       const isToday = (dObj.getFullYear() === todayY && dObj.getMonth() === todayM && dayNum === todayD);
       const todayHtml = isToday ? `<span class="today-tag">TODAY</span>` : "";
-      const prevMonTag = item.isPrevMonth ? `<span style="font-size:8px;opacity:0.85;">${MONTHS_EN[dObj.getMonth()].toUpperCase()}</span>` : "";
-      const prevCls = item.isPrevMonth ? "prev-month-day" : "";
+      const prevMonTag = dayGroup.isPrevMonth ? `<span style="font-size:8px;opacity:0.85;">${MONTHS_EN[dObj.getMonth()].toUpperCase()}</span>` : "";
+      const prevCls = dayGroup.isPrevMonth ? "prev-month-day" : "";
 
-      if (item.type === "FLIGHT") {
+      const flights = dayGroup.items.filter(i => i.type === "FLIGHT");
+      const primaryItem = dayGroup.items[0];
+
+      if (flights.length > 1) {
+        /* 同日兩程來回航班自動堆疊顯示 */
+        cell.className = `cal-cell work-flight ${prevCls} ${isToday ? "is-today" : ""}`;
+        const linesHtml = flights.map((f, fIdx) => {
+          const lineTxt = isCrew ? f.flightNo : `${f.origin}➔${f.dest}`;
+          const divHtml = fIdx < flights.length - 1 ? `<div class="multi-leg-divider"></div>` : "";
+          return `<div class="multi-leg-line">${lineTxt}</div>${divHtml}`;
+        }).join("");
+        const routeSummary = isCrew
+          ? `${flights[0].origin}-${flights[0].dest}-${flights[flights.length - 1].dest}`
+          : "同日來回";
+
+        cell.innerHTML = `
+          <div class="cal-day-num">${dayNum}${prevMonTag}${todayHtml}</div>
+          <div class="multi-leg-stack">${linesHtml}</div>
+          <div class="cal-sub">${routeSummary}</div>
+        `;
+      } else if (flights.length === 1) {
+        const item = flights[0];
         cell.className = `cal-cell work-flight ${prevCls} ${isToday ? "is-today" : ""}`;
         const destCity = (AIRPORT_DB[item.dest] || { city: item.dest }).city;
         const badgeText = isCrew ? item.flightNo : `${item.origin}➔${item.dest}`;
@@ -2021,13 +2210,13 @@
           <div class="cal-badge">${badgeText}</div>
           <div class="cal-sub">${subText}</div>
         `;
-      } else if (item.type === "TRANSIT") {
+      } else if (primaryItem.type === "TRANSIT") {
         cell.className = `cal-cell work-transit ${prevCls} ${isToday ? "is-today" : ""}`;
-        const tf = item.transitFlight;
-        const badgeText = item.isArrivalDay
+        const tf = primaryItem.transitFlight;
+        const badgeText = primaryItem.isArrivalDay
           ? (isCrew ? `${tf.flightNo} ARR` : "抵港 HKG")
           : (isCrew ? `${tf.flightNo}` : "飛行中");
-        const subText = item.isArrivalDay
+        const subText = primaryItem.isArrivalDay
           ? `${tf.arrHKT.timeLabel} HKT`
           : (isCrew ? "In-Transit" : `${tf.origin}➔HKG`);
 
@@ -2036,27 +2225,27 @@
           <div class="cal-badge">${badgeText}</div>
           <div class="cal-sub">${subText}</div>
         `;
-      } else if (item.type === "LAYOVER") {
+      } else if (primaryItem.type === "LAYOVER") {
         cell.className = `cal-cell work-layover ${prevCls} ${isToday ? "is-today" : ""}`;
-        const locCity = (AIRPORT_DB[item.location] || { city: item.location }).city;
+        const locCity = (AIRPORT_DB[primaryItem.location] || { city: primaryItem.location }).city;
         cell.innerHTML = `
           <div class="cal-day-num">${dayNum}${prevMonTag}${todayHtml}</div>
-          <div class="cal-badge" style="color:var(--cx-gold);">${item.location}</div>
+          <div class="cal-badge" style="color:var(--cx-gold);">${primaryItem.location}</div>
           <div class="cal-sub">${isCrew ? "Layover" : locCity + "外站"}</div>
         `;
-      } else if (item.type === "STANDBY") {
+      } else if (primaryItem.type === "STANDBY") {
         cell.className = `cal-cell work-standby ${prevCls} ${isToday ? "is-today" : ""}`;
-        const badgeText = isCrew ? item.code : (item.dutyMeta ? item.dutyMeta.zh : "待命");
-        const subText = item.startTime ? item.startTime.slice(0, 4) : "HKG";
+        const badgeText = isCrew ? primaryItem.code : (primaryItem.dutyMeta ? primaryItem.dutyMeta.zh : "待命");
+        const subText = primaryItem.startTime ? primaryItem.startTime.slice(0, 4) : "HKG";
         cell.innerHTML = `
           <div class="cal-day-num">${dayNum}${prevMonTag}${todayHtml}</div>
           <div class="cal-badge">${badgeText}</div>
           <div class="cal-sub">${subText}</div>
         `;
-      } else if (item.type === "TRAINING") {
+      } else if (primaryItem.type === "TRAINING") {
         cell.className = `cal-cell work-training ${prevCls} ${isToday ? "is-today" : ""}`;
-        const badgeText = isCrew ? item.code : (item.dutyMeta ? item.dutyMeta.zh : "培訓");
-        const subText = item.startTime ? item.startTime.slice(0, 4) : "CX City";
+        const badgeText = isCrew ? primaryItem.code : (primaryItem.dutyMeta ? primaryItem.dutyMeta.zh : "培訓");
+        const subText = primaryItem.startTime ? primaryItem.startTime.slice(0, 4) : "CX City";
         cell.innerHTML = `
           <div class="cal-day-num">${dayNum}${prevMonTag}${todayHtml}</div>
           <div class="cal-badge">${badgeText}</div>
@@ -2064,9 +2253,9 @@
         `;
       } else {
         cell.className = `cal-cell day-off ${prevCls} ${isToday ? "is-today" : ""}`;
-        const meta = item.dutyMeta;
+        const meta = primaryItem.dutyMeta;
         const codeLabel = isCrew
-          ? (item.code || "OFF")
+          ? (primaryItem.code || "OFF")
           : (meta ? meta.zh : "休息");
         cell.innerHTML = `
           <div class="cal-day-num">${dayNum}${prevMonTag}${todayHtml}</div>
@@ -2075,7 +2264,7 @@
         `;
       }
 
-      cell.onclick = () => openDayDetail(idx);
+      cell.onclick = () => openDayDetail(dayIdx);
       grid.appendChild(cell);
     });
   }
@@ -2184,23 +2373,25 @@
     liveClockTimer = setInterval(tick, 1000);
   }
 
-  function openDayDetail(idx) {
+  function openDayDetail(dayIdx) {
     if (liveClockTimer) clearInterval(liveClockTimer);
 
-    const clickedItem = currentRoster[idx];
+    const dayGroup = calendarDays[dayIdx];
+    const clickedItem = dayGroup.items[0];
     const isCrew = viewMode === "crew";
     const modal = document.getElementById("dayDetailModal");
     const titleEl = document.getElementById("detailModalTitle");
     const bodyEl = document.getElementById("detailModalBody");
 
-    const wkStr = isCrew ? clickedItem.weekdayEn : clickedItem.weekdayZh;
+    const wkStr = isCrew ? dayGroup.weekdayEn : dayGroup.weekdayZh;
     titleEl.textContent = isCrew
-      ? `${formatShortDate(clickedItem.dateObj)} (${wkStr})`
-      : `${formatShortDate(clickedItem.dateObj)} (${wkStr}) 排班詳情`;
+      ? `${formatShortDate(dayGroup.dateObj)} (${wkStr})`
+      : `${formatShortDate(dayGroup.dateObj)} (${wkStr}) 排班詳情`;
 
     let targetAirportCode = "HKG";
-    if (clickedItem.type === "FLIGHT") {
-      targetAirportCode = clickedItem.dest !== "HKG" ? clickedItem.dest : clickedItem.origin;
+    const nonHkgFlight = dayGroup.items.find(i => i.type === "FLIGHT" && (i.dest !== "HKG" || i.origin !== "HKG"));
+    if (nonHkgFlight) {
+      targetAirportCode = nonHkgFlight.dest !== "HKG" ? nonHkgFlight.dest : nonHkgFlight.origin;
     } else if (clickedItem.type === "LAYOVER") {
       targetAirportCode = clickedItem.location;
     } else if (clickedItem.type === "TRANSIT") {
@@ -2222,6 +2413,7 @@
       const firstDay = tripDays[0];
       const lastDay = tripDays[tripDays.length - 1];
       const returnFlight = [...tripDays].reverse().find(r => r.type === "FLIGHT");
+      const uniqueDatesCount = new Set(tripDays.map(t => t.dateStr)).size;
 
       /* 計算外站最低休息時間（由去程落地 ARR 至回程報到 Duty Start） */
       const outboundFlight = tripDays.find(r => r.type === "FLIGHT" && r.dest !== "HKG");
@@ -2244,7 +2436,7 @@
       html += `
         <div class="trip-banner">
           <div class="trip-banner-title">${isCrew ? "Pairing" : "更期區間"}: ${formatShortDate(firstDay.dateObj)} – ${formatShortDate(lastDay.dateObj)}</div>
-          <div class="trip-banner-sub">${hktReturnStr} • ${isCrew ? `${tripDays.length}d Trip` : `共 ${tripDays.length} 日執勤更期`}</div>
+          <div class="trip-banner-sub">${hktReturnStr} • ${isCrew ? `${uniqueDatesCount}d Trip (${tripDays.filter(t=>t.type==="FLIGHT").length} Sectors)` : `共 ${uniqueDatesCount} 日執勤更期`}</div>
         </div>
       `;
 
@@ -2266,7 +2458,7 @@
       }
 
       tripDays.forEach(d => {
-        const isSelected = d.dateStr === clickedItem.dateStr;
+        const isSelected = d.dateStr === dayGroup.dateStr;
         const dWk = isCrew ? d.weekdayEn : d.weekdayZh;
 
         if (d.type === "FLIGHT") {
@@ -2281,18 +2473,18 @@
             ? `${d.origin} ➔ ${d.dest}`
             : `${originAp.fullCountryZh} (${d.origin}) ➔ ${destAp.fullCountryZh} (${d.dest})`;
 
-          const dutyStartDisplay = isCrew
-            ? `${d.dutyStart} (${d.dutyStartHKT.dateLabel} ${d.dutyStartHKT.timeLabel} HKT)`
-            : `${d.dutyStart} (${d.dutyStartHKT.fullDisplayZh})`;
-          const dutyEndDisplay = isCrew
-            ? `${d.dutyEnd} (${d.dutyEndHKT.dateLabel} ${d.dutyEndHKT.timeLabel} HKT)`
-            : `${d.dutyEnd} (${d.dutyEndHKT.fullDisplayZh})`;
-          const depDisplay = isCrew
-            ? `${d.depTime} (${d.depHKT.dateLabel} ${d.depHKT.timeLabel} HKT)`
-            : `${d.depTime} (${d.depHKT.fullDisplayZh})`;
-          const arrDisplay = isCrew
-            ? `${d.arrTime} (${d.arrHKT.dateLabel} ${d.arrHKT.timeLabel} HKT)`
-            : `${d.arrTime} (${d.arrHKT.fullDisplayZh})`;
+          const dutyStartDisplay = d.dutyStartHKT
+            ? (isCrew ? `${d.dutyStart} (${d.dutyStartHKT.dateLabel} ${d.dutyStartHKT.timeLabel} HKT)` : `${d.dutyStart} (${d.dutyStartHKT.fullDisplayZh})`)
+            : "--";
+          const dutyEndDisplay = d.dutyEndHKT
+            ? (isCrew ? `${d.dutyEnd} (${d.dutyEndHKT.dateLabel} ${d.dutyEndHKT.timeLabel} HKT)` : `${d.dutyEnd} (${d.dutyEndHKT.fullDisplayZh})`)
+            : "--";
+          const depDisplay = d.depHKT
+            ? (isCrew ? `${d.depTime} (${d.depHKT.dateLabel} ${d.depHKT.timeLabel} HKT)` : `${d.depTime} (${d.depHKT.fullDisplayZh})`)
+            : d.depTime;
+          const arrDisplay = d.arrHKT
+            ? (isCrew ? `${d.arrTime} (${d.arrHKT.dateLabel} ${d.arrHKT.timeLabel} HKT)` : `${d.arrTime} (${d.arrHKT.fullDisplayZh})`)
+            : d.arrTime;
 
           html += `
             <div class="detail-step ${isSelected ? "active-day" : ""}">
@@ -2371,7 +2563,7 @@
         <div class="detail-step active-day">
           <div class="step-header">
             <div>
-              <span>${formatShortDate(clickedItem.dateObj)} (${wkStr})</span>
+              <span>${formatShortDate(dayGroup.dateObj)} (${wkStr})</span>
               <div><span class="country-badge">HKHKG • 香港</span></div>
             </div>
             <span style="color:var(--cx-jade);">${label}</span>
@@ -2507,15 +2699,17 @@
 
     const formatICSUTC = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 
-    currentRoster.forEach(item => {
+    currentRoster.forEach((item, idx) => {
       const y = item.dateObj.getFullYear();
       const m = String(item.dateObj.getMonth() + 1).padStart(2, "0");
       const d = String(item.dateObj.getDate()).padStart(2, "0");
-      const uid = `pui-cx-roster-${y}${m}${d}@cxroster.local`;
+      const uid = `pui-cx-roster-${y}${m}${d}-${idx}@cxroster.local`;
 
       if (item.type === "FLIGHT" && item.depHKT && item.arrHKT) {
         const originCity = (AIRPORT_DB[item.origin] || { city: item.origin }).city;
         const destCity = (AIRPORT_DB[item.dest] || { city: item.dest }).city;
+        const dStartStr = item.dutyStartHKT ? `${item.dutyStart} (${item.dutyStartHKT.fullDisplayEn})` : "--";
+        const dEndStr = item.dutyEndHKT ? `${item.dutyEnd} (${item.dutyEndHKT.fullDisplayEn})` : "--";
 
         icsLines.push("BEGIN:VEVENT");
         icsLines.push(`UID:${uid}`);
@@ -2525,7 +2719,7 @@
         icsLines.push(`DTSTART:${formatICSUTC(item.depHKT.utcMs)}`);
         icsLines.push(`DTEND:${formatICSUTC(item.arrHKT.utcMs)}`);
         icsLines.push(`SUMMARY:${item.flightNo} ${originCity}(${item.origin}) ➔ ${destCity}(${item.dest})`);
-        icsLines.push(`DESCRIPTION:Duty Start: ${item.dutyStart} (${item.dutyStartHKT.fullDisplayEn})\\nDuty End: ${item.dutyEnd} (${item.dutyEndHKT.fullDisplayEn})\\nAircraft: ${item.acFull}\\nBlock: ${item.blockHours}`);
+        icsLines.push(`DESCRIPTION:Duty Start: ${dStartStr}\\nDuty End: ${dEndStr}\\nAircraft: ${item.acFull}\\nBlock: ${item.blockHours}`);
         icsLines.push("END:VEVENT");
       } else if (item.type === "LAYOVER") {
         const locCity = (AIRPORT_DB[item.location] || { city: item.location }).city;
@@ -2582,7 +2776,7 @@
     const raw = document.getElementById("rawTextInput").value;
     const parsed = parseRosterText(raw);
     if (parsed.length === 0) {
-      showToast("Invalid format. Check date format (e.g. 26-Nov-26)");
+      showToast("Invalid format. Check date format (e.g. 03-Jan-27)");
       return;
     }
     currentRoster = parsed;
@@ -2590,8 +2784,7 @@
     activeMonthKey = ymKey;
     savedMonthsStore[ymKey] = raw;
     saveMonthsStore();
-    safeStorage.set("pui_cx_active_ym", ymKey);
-    safeStorage.set("pui_cx_roster_final", raw);
+    safeStorage.set("pui_cx_active_ym_v3", ymKey);
 
     renderAll();
     closeImportModal();
@@ -2650,7 +2843,7 @@
 
           ctx.putImageData(imgData, 0, 0);
           URL.revokeObjectURL(url);
-          resolve(canvas.toDataURL("image/png"));
+          resolve(canvas.toDataURL("image/jpeg", 0.92));
         } catch (err) {
           URL.revokeObjectURL(url);
           reject(err);
@@ -2679,7 +2872,7 @@
 
       if (ext === "csv" || ext === "txt") {
         const text = await file.text();
-        textarea.value = text.replace(/,/g, " ");
+        textarea.value = normalizeOCRText(text.replace(/,/g, " ")).trim();
         previewTableFromText();
         showToast("CSV 讀取完成，請按下方更新月曆");
       } else if (ext === "pdf") {
@@ -2694,7 +2887,7 @@
           const content = await page.getTextContent();
           fullText += content.items.map(item => item.str).join(" ") + "\n";
         }
-        fullText = fullText.replace(/(\d{2}-[A-Za-z]{3}-\d{2})/g, "\n$1");
+        fullText = normalizeOCRText(fullText);
         textarea.value = fullText.trim();
         previewTableFromText();
         showToast("PDF 讀取完成，請確認預覽表格");
@@ -2705,10 +2898,10 @@
         const worker = await window.Tesseract.createWorker("eng");
         const ret = await worker.recognize(cleanedDataUrl);
         await worker.terminate();
-        let cleanedText = ret.data.text.replace(/(\d{2}-[A-Za-z]{3}-\d{2})/g, "\n$1");
+        let cleanedText = normalizeOCRText(ret.data.text);
         textarea.value = cleanedText.trim();
         previewTableFromText();
-        showToast("OCR 完成，請檢查黃色自動補齊行");
+        showToast("OCR 完成，請檢查預覽表格");
       } else {
         showToast("唔支援此檔案格式，請揀 PDF / JPG / PNG / CSV");
       }
